@@ -209,7 +209,7 @@ function top(){
 const app=$('#app');let G=null;
 
 function intro(){
-  app.innerHTML=`<div class="intro"><h1>Срећан Божић, Урош!</h1>
+  app.innerHTML=`<div class="intro"><h1>Срећан Божић, Уроше!</h1>
   <div class="tag"><small>За:</small><b>Уроша</b><small style="margin-top:6px">Од:</small><b>Иване и Ненада</b></div>
   <p>Ово је твоја игрица за читање. Сова Сава те води кроз ћирилицу и латиницу. Свака тачна реч доноси звездицу!</p>
   ${GIFT}<button class="btn" id="og">Отвори поклон</button></div>`;
@@ -223,11 +223,11 @@ const TIPS=['Ову игрицу су ти за Божић поклонили И
 function map(){
   G=null;top();
   const x=W[0],xs=S.stars[x.id]||0,off=[0,60,80,30,-40,-80,-50];
-  app.innerHTML=`<div class="hello">${OWL}<div class="bubble">Здраво, ${esc(S.name)}! Ја сам сова Сава. ${pick(TIPS)}</div></div>
+  app.innerHTML=`<div class="hello">${OWL}<div class="bubble">Здраво, Уроше! Ја сам сова Сава. ${pick(TIPS)}</div></div>
   <button class="special" data-a="world" data-i="0"><span class="ic">${x.ic}</span><span><h2>${x.n}</h2><small>${x.d}</small><span class="stars">${[1,2,3].map(n=>STAR(n<=xs)).join('')}</span></span></button>
   <div class="path">${W.slice(1).map((w,k)=>{const i=k+1,u=unlocked(i),s=S.stars[w.id]||0;
     return `<button class="node${u?'':' lock'}" data-a="world" data-i="${i}" style="transform:translateX(calc(${off[k%off.length]}px * var(--k)))" aria-label="${w.n}"><span class="ball" style="background:${w.c}">${u?w.ic:'🔒'}</span><b ${w.s==='l'?'lang="sr-Latn"':''}>${w.n}</b><span>${w.d}</span><span class="stars">${[1,2,3].map(n=>STAR(n<=s)).join('')}</span></button>`}).join('')}</div>
-  ${GRASS}<p class="from">Срећан Божић, Урош! Твоји Ивана и Ненад</p>`;
+  ${GRASS}<p class="from">Срећан Божић, Уроше! Твоји Ивана и Ненад</p>`;
 }
 
 function popup(h){closeP();const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card" role="dialog">${h}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeP()});document.body.appendChild(d)}
