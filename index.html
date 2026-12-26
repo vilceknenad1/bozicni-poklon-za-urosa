@@ -147,9 +147,15 @@ const confuse=w=>{for(const[a,b]of shuffle(CONF.slice())){if(w.includes(a))retur
 
 /* ---------- reči ---------- */
 const P=s=>s.split(';').map(r=>{const[sy,p]=r.split('|');return{sy:sy.split('-'),c:sy.replace(/-/g,''),p}});
-const WORDS=P('ку-ћа|🏠;ри-ба|🐟;ко-за|🐐;ру-жа|🌹;ли-си-ца|🦊;мед-вед|🐻;со-ва|🦉;ба-ка|👵;де-да|👴;ру-ка|✋;но-га|🦵;ше-шир|🎩;ја-бу-ка|🍎;ба-на-на|🍌;ли-мун|🍋;ма-че|🐱;ку-че|🐶;жа-ба|🐸;пе-тао|🐓;а-у-то|🚗;ло-пта|⚽;кру-шка|🍐;ме-сец|🌙;сун-це|☀️;ки-ша|🌧️;о-блак|☁️;ја-је|🥚;мле-ко|🥛;тор-та|🎂;сла-до-лед|🍦;књи-га|📕;о-лов-ка|✏️;шко-ла|🏫;шо-ља|☕;ча-ша|🥤;џем-пер|🧥;ћу-ран|🦃;ђак|🧒;коњ|🐴;зец|🐰;хлеб|🍞;сир|🧀;цвет|🌸;бро-род|🚢'.replace('бро-род','брод'));
+const WORDS=P('ку-ћа|🏠;ри-ба|🐟;ко-за|🐐;ру-жа|🌹;ли-си-ца|🦊;мед-вед|🐻;со-ва|🦉;ба-ка|👵;де-да|👴;ру-ка|✋;но-га|🦵;ше-шир|🎩;ја-бу-ка|🍎;ба-на-на|🍌;ли-мун|🍋;ма-че|🐱;ку-че|🐶;жа-ба|🐸;пе-тао|🐓;а-у-то|🚗;ло-пта|⚽;кру-шка|🍐;ме-сец|🌙;сун-це|☀️;ки-ша|🌧️;о-блак|☁️;ја-је|🥚;мле-ко|🥛;тор-та|🎂;сла-до-лед|🍦;књи-га|📕;о-лов-ка|✏️;шко-ла|🏫;шо-ља|☕;ча-ша|🥤;џем-пер|🧥;ћу-ран|🦃;ђак|🧒;ле-птир|🦋;пче-ла|🐝;миш|🐭;ла-ле|🌷;кор-ња-ча|🐢;ки-шо-бран|☂️;ка-па|🧢;ча-ра-пе|🧦;гро-жђе|🍇;ја-го-да|🍓;лу-бе-ни-ца|🍉;а-ви-он|✈️;воз|🚆;ро-бот|🤖;ку-ти-ја|📦;кључ|🔑;лам-па|💡;пла-не-та|🪐;ра-ке-та|🚀;пи-ле|🐤;ов-ца|🐑;ко-ко-шка|🐔;ги-та-ра|🎸;бу-бањ|🥁;ко-шар-ка|🏀;ди-но-са-ур|🦕;коњ|🐴;зец|🐰;хлеб|🍞;сир|🧀;цвет|🌸;бро-род|🚢'.replace('бро-род','брод'));
 const XMAS=P('јел-ка|🎄;по-клон|🎁;сне-шко|⛄;зво-но|🔔;све-ћа|🕯️;зве-зда|⭐;снег|❄️;зи-ма|🏔️;ан-ђе-о|👼;ко-лач|🍪;сан-ке|🛷;ру-ка-ви-це|🧤');
 const SENT=[['Риба плива.','🐟'],['Пас лаје.','🐶'],['Мачка спава.','🐱'],['Сунце сија.','☀️'],['Пада киша.','🌧️'],['Пада снег.','❄️'],['Птица лети.','🐦'],['Беба плаче.','👶'],['Деда чита новине.','📰'],['Бака пече торту.','🎂'],['Ауто вози брзо.','🚗'],['Дечак игра фудбал.','⚽'],['Јелка је окићена.','🎄'],['Сова гледа ноћу.','🦉'],['Жаба скаче у бару.','🐸'],['Месец сија ноћу.','🌙'],['Зец једе шаргарепу.','🥕'],['Брод плови морем.','🚢']];
+const NUMS=['','један','два','три','четири','пет','шест','седам','осам','девет','десет','једанаест','дванаест','тринаест','четрнаест','петнаест','шеснаест','седамнаест','осамнаест','деветнаест','двадесет'];
+const TENS={20:'двадесет',30:'тридесет',40:'четрдесет',50:'педесет',60:'шездесет',70:'седамдесет',80:'осамдесет',90:'деведесет',100:'сто'};
+const numW=n=>n<=20?NUMS[n]:TENS[n]||(TENS[n-n%10]+' '+NUMS[n%10]);
+const OPP=[['велико','мало'],['топло','хладно'],['дан','ноћ'],['горе','доле'],['брзо','споро'],['старо','ново'],['пуно','празно'],['весело','тужно'],['дуго','кратко'],['светло','тамно'],['високо','ниско'],['лако','тешко'],['отворено','затворено'],['тврдо','меко'],['чисто','прљаво'],['близу','далеко'],['напред','назад'],['гладан','сит'],['први','последњи'],['јутро','вече']];
+const CAP=[['Урош живи у Београду.',['урош живи у Београду.','Урош живи у београду.','Урош живи у Београду']],['Филип и Урош су браћа.',['филип и урош су браћа.','Филип и урош су браћа.','Филип и Урош су браћа']],['Мој пас се зове Аца.',['мој пас се зове Аца.','Мој пас се зове аца.','Мој пас се зове Аца']],['Река Дунав је дугачка.',['река Дунав је дугачка.','Река дунав је дугачка.','Река Дунав је дугачка']],['Сутра идемо у Нови Сад.',['сутра идемо у Нови Сад.','Сутра идемо у нови сад.','Сутра идемо у Нови Сад']],['Ана и Марко се играју.',['ана и Марко се играју.','Ана и марко се играју.','Ана и Марко се играју']],['Деда Мраз носи поклоне.',['деда Мраз носи поклоне.','Деда мраз носи поклоне.','Деда Мраз носи поклоне']],['Иван воли фудбал.',['иван воли фудбал.','Иван воли Фудбал.','Иван воли фудбал']],['Да ли идеш у школу?',['да ли идеш у школу?','Да ли идеш у школу.','Да ли идеш у Школу?']],['Супер, победили смо!',['супер, победили смо!','Супер, победили смо.','Супер, Победили смо!']]];
+const STORY=[['Маја има мачку Цицу. Цица је бела. Она воли да спава на сунцу.','Какве је боје Цица?','бела','црна','сива'],['Лука је ујутру попио млеко. Затим је појео јабуку. После је отишао у школу.','Шта је Лука прво попио?','млеко','сок','чај'],['Пада снег. Деца праве снешка. Снешко има нос од шаргарепе.','Од чега је нос снешка?','од шаргарепе','од јабуке','од камена'],['Бака пече торту. Торта је од чоколаде. Урош једва чека да је проба.','Од чега је торта?','од чоколаде','од јагода','од банане'],['Пас Рекс трчи у парку. Он нађе лопту. Рекс донесе лопту Филипу.','Коме Рекс донесе лопту?','Филипу','баки','мами'],['Сунце сија. Ана иде на море са татом. Тамо прави замак од песка.','Шта Ана прави на мору?','замак од песка','кућу од снега','колач'],['Сова Сава спава дању. Ноћу лети по шуми. Она има велике очи.','Када Сава лети?','ноћу','ујутру','у подне'],['Марко има три аутића. Црвени је најбржи. Плави је највећи.','Који аутић је најбржи?','црвени','плави','зелени'],['У врту расту ружа и лала. Пчела лети са цвета на цвет. Она прави мед.','Шта прави пчела?','мед','млеко','хлеб'],['Филип учи немачки. Урош учи да чита. Обојица много вежбају.','Шта учи Урош?','да чита','немачки','да плива']];
 const LET='Ж Ш Ч Ћ Ђ Љ Њ Џ Ј Ц Х Г Д Ф Л П И Р С В Н У Б З'.split(' ');
 const LCONF={Р:['P','B'],В:['B','W'],Н:['H','M'],С:['C','Š'],Ц:['S','Č'],Х:['X','K'],Ч:['Ć','C'],Ћ:['Č','C'],Ш:['S','Ž'],Ж:['Z','Š'],Ђ:['Dž','D'],Џ:['Đ','Ž'],Љ:['L','Nj'],Њ:['N','Lj'],Ј:['I','Y'],И:['N','U'],У:['Y','V'],П:['N','R'],Г:['R','G'],Д:['G','Đ'],Б:['V','D'],З:['3','Ž'],Ф:['P','V'],Л:['J','Lj']};
 
@@ -159,6 +165,11 @@ const RAW=[
 {id:'slogovi',n:'Слогови',d:'Сложи реч',c:'#2fa3d9',ic:'🧩',s:'c',t:['syl','syl','syl','syl','syl','syl','word','word','pic','pic']},
 {id:'reci',n:'Речи',d:'Прочитај и пронађи',c:'#f26b3a',ic:'📖',s:'c',t:['pic','pic','pic','pic','word','word','word','miss','miss','miss']},
 {id:'recenice',n:'Реченице',d:'Читај реченице',c:'#e24a8d',ic:'💬',s:'c',t:['sent','sent','sent','sent','sent','sent','sent','sent','pic','pic']},
+{id:'brojevi',n:'Бројеви',d:'Прочитај број',c:'#3aa0e8',ic:'🔢',s:'c',t:['num','num','num','num','num','num2','num2','num2','num2','num2']},
+{id:'suprotno',n:'Супротно',d:'Нађи реч супротног значења',c:'#e8873a',ic:'↔️',s:'c',t:Array(10).fill('opp')},
+{id:'veliko',n:'Велико слово',d:'Која реченица је тачно написана?',c:'#5c6bd6',ic:'✍️',s:'c',t:Array(8).fill('cap')},
+{id:'price',n:'Кратке приче',d:'Прочитај и одговори',c:'#2a9d72',ic:'📚',s:'c',t:Array(6).fill('story')},
+{id:'brzo',n:'Брзо читање',d:'Колико речи за 45 секунди?',c:'#e0457b',ic:'⏱️',s:'c',timed:1,t:Array(60).fill('pic')},
 {id:'prevod',n:'Латиница',d:'Из ћирилице у латиницу',c:'#1fa57a',ic:'🔁',s:'c',t:['tr','tr','tr','tr','tr','tr','tr','tr','let','let']},
 {id:'reci-lat',n:'Reči',d:'Речи на латиници',c:'#c9862a',ic:'🅰️',s:'l',t:['pic','pic','pic','word','word','miss','miss','syl','syl','syl']},
 {id:'recenice-lat',n:'Rečenice',d:'Реченице на латиници',c:'#8a4fd6',ic:'🏆',s:'l',t:['sent','sent','sent','sent','sent','sent','sent','sent','tr','tr']}
@@ -219,7 +230,7 @@ function intro(){
   $('.gift').addEventListener('click',()=>$('#og').click());
 }
 
-const unlocked=i=>W[i].gift||i===1||(S.stars[W[i-1].id]||0)>=1;
+const unlocked=i=>W[i].gift||i===1||(S.stars[W[i].id]||0)>=1||(S.stars[W[i-1].id]||0)>=1;
 const TIPS=['Ову игрицу су ти за Божић поклонили Ивана и Ненад!','Сваки свет откључава следећи. Скупи бар једну звездицу!','Читај полако, слово по слово. Нема журбе!','Три звездице добијаш кад не погрешиш ниједном.','Латиница је иста као ћирилица, само се другачије пише!'];
 
 function map(){
@@ -239,7 +250,7 @@ function sheet(i){
   if(!unlocked(i)){tone([300,250],.12,'triangle');popup(`<h2>Закључано</h2><p style="font-weight:700">Прво освоји бар једну звездицу у свету <b>${W[i-1].n}</b>.</p><div class="row"><button class="btn" data-a="close">У реду</button></div>`);return}
   const s=S.stars[w.id]||0;
   popup(`<div style="font-size:56px">${w.ic}</div><h2>${w.n}</h2><p style="margin:4px 0 0;color:var(--mute);font-weight:900">${w.d}</p><div class="stars" style="margin-top:8px">${[1,2,3].map(n=>STAR(n<=s)).join('')}</div>
-  ${w.id==='slova'||w.id==='prevod'?`<div class="tip">Пази на слова која личе: ћирилично <b>Р</b> је латинично <b>R</b>, <b>Н</b> је <b>N</b>, <b>С</b> је <b>S</b>, а <b>В</b> је <b>V</b>!</div>`:''}
+  ${w.timed?`<div class="tip">Имаш 45 секунди. Свака тачна реч је поен. Покушај да прочиташ што више!</div>`:''}${w.id==='slova'||w.id==='prevod'?`<div class="tip">Пази на слова која личе: ћирилично <b>Р</b> је латинично <b>R</b>, <b>Н</b> је <b>N</b>, <b>С</b> је <b>S</b>, а <b>В</b> је <b>V</b>!</div>`:''}
   <div class="row"><button class="btn" data-a="play" data-i="${i}">Играј</button><button class="btn ghost" data-a="close">Назад</button></div>`);
 }
 
@@ -248,16 +259,22 @@ const scr=(w,t)=>w.s==='l'?lat(t):t;
 const WP=w=>w.pool==='x'?XMAS:WORDS;
 function build(i){
   const w=W[i],pool=shuffle(WP(w).slice()),multi=pool.filter(x=>x.sy.length>1),ss=shuffle(SENT.slice()),ls=shuffle(LET.slice());let a=0,b=0,c=0,d=0;
-  return shuffle(w.t.slice()).map(t=>t==='sent'?{t,s:ss[c++%ss.length]}:t==='let'?{t,l:ls[d++%ls.length]}:t==='syl'?{t,w:multi[b++%multi.length]}:{t,w:pool[a++%pool.length]});
+  const sc=shuffle(CAP.slice()),st=shuffle(STORY.slice()),op=shuffle(OPP.slice());let e=0,f=0,h=0;
+  return shuffle(w.t.slice()).map(t=>t==='cap'?{t,c:sc[e++%sc.length]}:t==='story'?{t,y:st[f++%st.length]}:t==='opp'?{t,p:op[h++%op.length]}:t==='num'||t==='num2'?{t,n:pick([...Array(20).keys()].map(x=>x+1).concat([30,40,50,100,23,35,47,58,64,71,86,99]))}:t==='sent'?{t,s:ss[c++%ss.length]}:t==='let'?{t,l:ls[d++%ls.length]}:t==='syl'?{t,w:multi[b++%multi.length]}:{t,w:pool[a++%pool.length]});
 }
 const others=(x,pool,f,n=3)=>{const r=[],seen=new Set([f(x)]);for(const y of shuffle(pool.concat(WORDS))){const v=f(y);if(!seen.has(v)){seen.add(v);r.push(v)}if(r.length===n)break}return r};
 
-function play(i){closeP();G={i,qs:build(i),n:0,bad:0,combo:0,gain:0,miss:[]};q()}
+let tmr=0;
+function play(i){closeP();clearInterval(tmr);const w=W[i];G={i,qs:build(i),n:0,bad:0,combo:0,gain:0,miss:[],ok:0,timed:!!w.timed};
+  if(G.timed){G.end=Date.now()+45000;const g=G;tmr=setInterval(()=>{if(G!==g){clearInterval(tmr);return}const r=g.end-Date.now(),t=$('#tm'),p=$('#pg');if(t)t.textContent=Math.max(0,Math.ceil(r/1000));if(p)p.style.width=Math.max(0,r/450)+'%';if(r<=0){clearInterval(tmr);document.querySelectorAll('.fb').forEach(x=>x.remove());done()}},200)}
+  q()}
 
 function q(){
   const g=G,Q=g.qs[g.n],w=W[g.i],pool=WP(w);g.lock=false;g.Q=Q;g.built=[];
   const L=w.s==='l'?' lang="sr-Latn"':'';
-  let h=`<div class="ptop"><button class="x" data-a="map" aria-label="Назад на мапу">×</button><div class="prog"><i style="width:${g.n/g.qs.length*100}%"></i></div></div><div class="card q">`;
+  const pr=g.timed?Math.max(0,(g.end-Date.now())/450):g.n/g.qs.length*100;
+  let h=`<div class="ptop"><button class="x" data-a="map" aria-label="Назад на мапу">×</button><div class="prog"><i id="pg" style="width:${pr}%"></i></div>${g.timed?`<b id="tm" style="color:#fff;font-size:22px;min-width:48px;text-align:right">${Math.ceil((g.end-Date.now())/1000)}</b>`:''}</div><div class="card q">`;
+  const optO=(o)=>`<div class="opts" style="grid-template-columns:minmax(0,1fr)">${o.map((x,k)=>`<button class="opt" style="font-size:22px;text-align:left;padding:10px 16px" data-a="opt" data-k="${k}">${esc(x)}</button>`).join('')}</div>`;
   const optH=(o,cls='',lang='')=>`<div class="opts">${o.map((x,k)=>`<button class="opt ${cls}" data-a="opt" data-k="${k}"${lang}>${esc(x)}</button>`).join('')}</div>`;
   if(Q.t==='pic'){const x=Q.w;g.ans=x.p;g.o=shuffle([x.p,...others(x,pool,y=>y.p)]);g.say=x.c;g.right=scr(w,x.c)+' '+x.p;
     h+=`<div class="k">Прочитај реч и изабери слику</div><div class="word"${L}>${esc(scr(w,x.c))}</div>${optH(g.o,'pic')}`}
@@ -273,6 +290,16 @@ function q(){
     h+=`<div class="k">Прочитај реченицу и изабери слику</div><div class="sent"${L}>${esc(scr(w,t))}</div>${optH(g.o,'pic')}`}
   else if(Q.t==='tr'){const x=Q.w,ok=lat(x.c),cf=confuse(ok);const ot=others(x,pool,y=>lat(y.c),cf?2:3);g.ans=ok;g.o=shuffle([ok,...(cf?[cf]:[]),...ot]);g.say=x.c;g.right=x.c+' = '+ok;
     h+=`<div class="k">Како се ова реч пише латиницом?</div><div class="pic">${x.p}</div><div class="word">${esc(x.c)}</div>${optH(g.o,'',' lang="sr-Latn"')}`}
+  else if(Q.t==='num'){const n=Q.n;g.ans=String(n);g.o=shuffle([n,...shuffle([n+1,n-1,n+10,n-10,n+2,n*2].filter(x=>x>0&&x!==n&&x<=100&&(x<=20||x%10===0||x>20))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3)]).map(String);g.say=numW(n);g.right=numW(n)+' = '+n;
+    h+=`<div class="k">Који је ово број?</div><div class="word" style="margin:18px 0">${esc(numW(n))}</div>${optH(g.o)}`}
+  else if(Q.t==='num2'){const n=Q.n,ok=numW(n);const ds=shuffle([n+1,n-1,n+10,n+2,n-2].filter(x=>x>0&&x!==n&&x<=100)).slice(0,3);g.ans=ok;g.o=shuffle([ok,...ds.map(numW)]);g.say=ok;g.right=n+' = '+ok;
+    h+=`<div class="k">Како се пише овај број?</div><div class="letter" style="margin:14px 0">${n}</div>${optO(g.o)}`}
+  else if(Q.t==='opp'){const[a,b]=Math.random()<.5?Q.p:[Q.p[1],Q.p[0]];const ot=shuffle(OPP.filter(x=>x!==Q.p).flat()).slice(0,3);g.ans=b;g.o=shuffle([b,...ot]);g.say=a+', '+b;g.right=a+' ↔ '+b;
+    h+=`<div class="k">Шта је супротно?</div><div class="word" style="margin:18px 0">${esc(a)}</div>${optH(g.o)}`}
+  else if(Q.t==='cap'){const[ok,bad]=Q.c;g.ans=ok;g.o=shuffle([ok,...shuffle(bad.slice()).slice(0,2)]);g.say=ok;g.right=ok;
+    h+=`<div class="k">Која реченица је тачно написана?</div><div class="tip" style="text-align:left;font-size:15px">Пази на велико слово на почетку, имена и знак на крају!</div>${optO(g.o)}`}
+  else if(Q.t==='story'){const[t,qq,ok,...wr]=Q.y;g.ans=ok;g.o=shuffle([ok,...wr]);g.say='';g.right=ok;
+    h+=`<div class="k">Прочитај причу</div><div style="font-size:clamp(21px,6vw,26px);font-weight:800;line-height:1.45;text-align:left;margin:10px 0;background:var(--soft);border-radius:18px;padding:14px">${esc(t)}</div><div class="k" style="font-size:20px;color:var(--ink)">${esc(qq)}</div>${optO(g.o)}`}
   else if(Q.t==='let'){const l=Q.l,ok=lat(l),cf=(LCONF[l]||[]).filter(c=>c!==ok);const rest=shuffle(LET.map(lat).filter(c=>c!==ok&&!cf.includes(c)));g.ans=ok;g.o=shuffle([ok,...cf.slice(0,2),...rest].slice(0,4));g.say='';g.right=l+' '+l.toLowerCase()+' = '+ok+' '+ok.toLowerCase();
     h+=`<div class="k">Које је ово слово на латиници?</div><div class="letter">${l} ${l.toLowerCase()}</div>${optH(g.o.map(c=>c+' '+c.toLowerCase()),'',' lang="sr-Latn"')}`;g.o=g.o.map(c=>c+' '+c.toLowerCase());g.ans=ok+' '+ok.toLowerCase()}
   app.innerHTML=h+'</div>';
@@ -288,24 +315,25 @@ function slots(){
 const PRAISE=['Браво!','Супер!','Тачно!','Одлично!','Свака част!','Тако је!','Сјајно!'];
 function answer(ok,btn){
   const g=G;if(g.lock)return;g.lock=true;
-  if(ok){g.combo++;g.gain+=10+Math.min(g.combo-1,5)*2;tone([660,880])}
+  if(ok){g.ok++;g.combo++;g.gain+=g.timed?6:10+Math.min(g.combo-1,5)*2;tone([660,880])}
   else{g.bad++;g.combo=0;tone([220,170],.16,'triangle');g.miss.push(g.right)}
   if(btn){document.querySelectorAll('.opt').forEach((b,k)=>{if(g.o[k]===g.ans)b.classList.add('good')});if(!ok)btn.classList.add('bad')}
   if(!ok&&g.Q.t==='syl')$('#sl').style.outline='3px solid var(--red)';
   if(g.say)say(g.say);
+  if(g.timed){setTimeout(()=>{if(G===g&&Date.now()<g.end)next()},ok?350:900);return}
   const last=g.n===g.qs.length-1,d=document.createElement('div');d.className='fb '+(ok?'good':'bad');
   d.innerHTML=`<div><p>${ok?pick(PRAISE)+' <small>+'+(10+Math.min(g.combo-1,5)*2)+' поена</small>':'Уф, скоро! <small>Тачно је: '+esc(g.right)+'</small>'}</p>${g.say&&voice?`<button class="spk" data-a="say" aria-label="Чуј поново">${SPK}</button>`:''}<button class="btn" data-a="next">${last?'Крај':'Даље'}</button></div>`;
   document.body.appendChild(d);
 }
 function next(){document.querySelectorAll('.fb').forEach(x=>x.remove());G.n++;if(G.n>=G.qs.length)done();else q()}
 function done(){
-  const g=G,w=W[g.i],st=g.bad===0?3:g.bad<=2?2:1,t=day(new Date()),y=day(new Date(Date.now()-864e5));
+  clearInterval(tmr);if(!G)return;const g=G,w=W[g.i],st=g.timed?(g.ok>=14?3:g.ok>=9?2:1):g.bad===0?3:g.bad<=2?2:1,t=day(new Date()),y=day(new Date(Date.now()-864e5));
   if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
   const before=lvl();S.stars[w.id]=Math.max(S.stars[w.id]||0,st);S.xp+=g.gain;save();top();
   const up=lvl()>before,nxt=W[g.i+1];
   app.innerHTML=`<div class="card done"><h2>${st===3?'Савршено!':st===2?'Браво!':'Добар посао!'}</h2>
   <div class="bigstars">${[1,2,3].map(n=>STAR(n<=st)).join('')}</div>
-  <div class="gain"><div><b>+${g.gain}</b>поена</div><div><b>${g.qs.length-g.bad}/${g.qs.length}</b>тачно</div></div>
+  <div class="gain"><div><b>+${g.gain}</b>поена</div><div><b>${g.timed?g.ok:(g.qs.length-g.bad)+'/'+g.qs.length}</b>${g.timed?'речи за 45 с':'тачно'}</div></div>
   ${up?`<div class="tip">Нови ниво! Сада си <b>${TITLES[Math.min(lvl(),TITLES.length-1)]}</b>.</div>`:''}
   ${nxt&&g.i>0?`<div class="tip">Откључан је нови свет: <b>${nxt.n}</b>!</div>`:''}
   ${g.miss.length?`<div class="tip" style="text-align:left">Поново прочитај:<br>${[...new Set(g.miss)].map(esc).join('<br>')}</div>`:''}
@@ -316,7 +344,7 @@ function done(){
 document.body.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
   if(a==='world')sheet(i);else if(a==='play')play(i);else if(a==='close')closeP();
-  else if(a==='map'){document.querySelectorAll('.fb').forEach(x=>x.remove());closeP();map()}
+  else if(a==='map'){clearInterval(tmr);document.querySelectorAll('.fb').forEach(x=>x.remove());closeP();map()}
   else if(a==='sound'){S.sound=!S.sound;save();top()}
   else if(a==='say'){if(G&&G.say)say(G.say)}
   else if(a==='next')next();
